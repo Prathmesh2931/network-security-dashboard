@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛡️ Network Security Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Header -->
+        <header class="dashboard-header">
+            <div class="header-content">
+                <h1><i class="fas fa-shield-alt"></i> Network Security Dashboard</h1>
+                <div class="status-indicator">
+                    <span class="status-dot active"></span>
+                    <span>System Active</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card threats">
+                <div class="stat-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="threats-count">0</h3>
+                    <p>Threats Detected (1h)</p>
+                </div>
+            </div>
+            
+            <div class="stat-card blocked">
+                <div class="stat-icon">
+                    <i class="fas fa-ban"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="blocked-count">0</h3>
+                    <p>IPs Blocked</p>
+                </div>
+            </div>
+            
+            <div class="stat-card connections">
+                <div class="stat-icon">
+                    <i class="fas fa-network-wired"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="connections-count">0</h3>
+                    <p>Active Connections</p>
+                </div>
+            </div>
+            
+            <div class="stat-card traffic">
+                <div class="stat-icon">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="traffic-rate">0</h3>
+                    <p>Traffic Rate (5min)</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Section -->
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h3><i class="fas fa-chart-line"></i> Network Traffic (24h)</h3>
+                <canvas id="trafficChart"></canvas>
+            </div>
+            
+            <div class="chart-container">
+                <h3><i class="fas fa-pie-chart"></i> Threat Types</h3>
+                <canvas id="threatChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Recent Threats Table -->
+        <div class="table-container">
+            <h3><i class="fas fa-list"></i> Recent Security Events</h3>
+            <table id="threats-table">
+                <thead>
+                    <tr>
+                        <th>Time</th>
+                        <th>IP Address</th>
+                        <th>Threat Type</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="threats-tbody">
+                    <!-- Dynamic content -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+</body>
+</html>

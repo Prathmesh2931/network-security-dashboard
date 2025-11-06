@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛡️ Advanced Security Operations Center</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/advanced_style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="soc-container">
+        <!-- Advanced Header -->
+        <header class="soc-header">
+            <div class="header-left">
+                <h1><i class="fas fa-shield-virus"></i> Advanced Security Operations Center</h1>
+                <div class="threat-level" id="threat-level">NORMAL</div>
+            </div>
+            <div class="header-right">
+                <div class="time-display" id="current-time"></div>
+                <div class="status-indicators">
+                    <span class="indicator active" title="Threat Intel Active"><i class="fas fa-satellite-dish"></i></span>
+                    <span class="indicator active" title="AI Engine Online"><i class="fas fa-brain"></i></span>
+                    <span class="indicator active" title="MITRE Mapping"><i class="fas fa-crosshairs"></i></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Critical Alert Banner -->
+        <div class="alert-banner" id="alert-banner" style="display: none;">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span id="alert-text">CRITICAL: APT Activity Detected - Immediate Response Required</span>
+            <button class="alert-close" onclick="hideAlert()">×</button>
+        </div>
+
+        <!-- Advanced Metrics Grid -->
+        <div class="metrics-grid">
+            <div class="metric-card critical">
+                <div class="metric-header">
+                    <i class="fas fa-skull-crossbones"></i>
+                    <span>Critical Threats</span>
+                </div>
+                <div class="metric-value" id="critical-threats">0</div>
+                <div class="metric-change">+2 last hour</div>
+            </div>
+
+            <div class="metric-card intelligence">
+                <div class="metric-header">
+                    <i class="fas fa-satellite"></i>
+                    <span>Threat Intelligence</span>
+                </div>
+                <div class="metric-value" id="intel-indicators">1,247</div>
+                <div class="metric-change">7 feeds active</div>
+            </div>
+
+            <div class="metric-card investigations">
+                <div class="metric-header">
+                    <i class="fas fa-search"></i>
+                    <span>Active Investigations</span>
+                </div>
+                <div class="metric-value" id="active-investigations">5</div>
+                <div class="metric-change">2 escalated</div>
+            </div>
+
+            <div class="metric-card risk">
+                <div class="metric-header">
+                    <i class="fas fa-thermometer-three-quarters"></i>
+                    <span>Avg Risk Score</span>
+                </div>
+                <div class="metric-value" id="risk-score">78.5</div>
+                <div class="metric-change">CVSS v3.1</div>
+            </div>
+
+            <div class="metric-card mttr">
+                <div class="metric-header">
+                    <i class="fas fa-stopwatch"></i>
+                    <span>MTTR (Minutes)</span>
+                </div>
+                <div class="metric-value" id="mttr-minutes">18</div>
+                <div class="metric-change">Under SLA ✓</div>
+            </div>
+
+            <div class="metric-card blocked">
+                <div class="metric-header">
+                    <i class="fas fa-ban"></i>
+                    <span>IPs Blocked</span>
+                </div>
+                <div class="metric-value" id="blocked-ips">23</div>
+                <div class="metric-change">Auto-blocked</div>
+            </div>
+        </div>
+
+        <!-- Analysis Dashboard -->
+        <div class="analysis-grid">
+            <!-- MITRE ATT&CK Heatmap -->
+            <div class="analysis-card mitre-card">
+                <h3><i class="fas fa-crosshairs"></i> MITRE ATT&CK Coverage</h3>
+                <div class="mitre-heatmap" id="mitre-heatmap">
+                    <div class="tactic" data-coverage="85"><span>Reconnaissance</span><div class="coverage-bar"><div class="coverage-fill" style="width: 85%"></div></div></div>
+                    <div class="tactic" data-coverage="92"><span>Initial Access</span><div class="coverage-bar"><div class="coverage-fill" style="width: 92%"></div></div></div>
+                    <div class="tactic" data-coverage="78"><span>Execution</span><div class="coverage-bar"><div class="coverage-fill" style="width: 78%"></div></div></div>
+                    <div class="tactic" data-coverage="67"><span>Persistence</span><div class="coverage-bar"><div class="coverage-fill" style="width: 67%"></div></div></div>
+                    <div class="tactic" data-coverage="81"><span>Defense Evasion</span><div class="coverage-bar"><div class="coverage-fill" style="width: 81%"></div></div></div>
+                </div>
+                <div class="coverage-summary">
+                    <span class="coverage-percent">76.3%</span>
+                    <span>Overall Coverage</span>
+                </div>
+            </div>
+
+            <!-- Threat Intelligence Feed -->
+            <div class="analysis-card intel-card">
+                <h3><i class="fas fa-satellite-dish"></i> Threat Intelligence</h3>
+                <div class="intel-feed" id="intel-feed">
+                    <div class="intel-item">
+                        <div class="actor">APT29 (Cozy Bear)</div>
+                        <div class="campaign">SolarWinds Supply Chain</div>
+                        <div class="severity critical">CRITICAL</div>
+                    </div>
+                    <div class="intel-item">
+                        <div class="actor">Lazarus Group</div>
+                        <div class="campaign">Operation Dream Job</div>
+                        <div class="severity high">HIGH</div>
+                    </div>
+                </div>
+                <div class="intel-stats">
+                    <div class="stat">
+                        <span class="number">47</span>
+                        <span class="label">APT Groups</span>
+                    </div>
+                    <div class="stat">
+                        <span class="number">23</span>
+                        <span class="label">Campaigns</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Security Incidents Table -->
+        <div class="incidents-section">
+            <h3><i class="fas fa-clipboard-list"></i> Active Security Incidents</h3>
+            <table class="incidents-table" id="incidents-table">
+                <thead>
+                    <tr>
+                        <th>Incident ID</th>
+                        <th>Title</th>
+                        <th>Severity</th>
+                        <th>Status</th>
+                        <th>Assignee</th>
+                        <th>Duration</th>
+                        <th>SLA Status</th>
+                    </tr>
+                </thead>
+                <tbody id="incidents-tbody">
+                    <!-- Dynamic content -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/advanced_dashboard.js') }}"></script>
+</body>
+</html>
